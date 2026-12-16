@@ -1,17 +1,17 @@
 # Не меняй этот файл: по образам, которые он собирает, панель показывает версии и выкатывает сервис.
 name: release
 
+# Сборку запускает панель кнопкой «Раскатить»: пуш в main версию не собирает.
 on:
-  push:
-    branches: ["main"]
-    paths-ignore: ["**.md"]
+  workflow_dispatch:
 
 permissions:
   contents: read
   packages: write
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # Группа по коммиту: новая сборка другого коммита не отменяет ждущую.
+  group: ${{ github.workflow }}-${{ github.sha }}
   cancel-in-progress: false
 
 jobs:
