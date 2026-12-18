@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/signal"
 	"syscall"
+	"time"
 
 	greetingsCreatePostHandler "app.internal/internal/api/handler/greetings_create_post"
 	"app.internal/internal/config"
@@ -82,17 +83,26 @@ func run() (exitCode int) {
 		return fail
 	}
 
+	serveErr := make(chan error, 1)
 	go func() {
 		log.Info(ctx, "api started", "version", version, "port", config.Port)
 		if err := ws.ListenAndServe(); err != nil && !webserver.IsServerClosed(err) {
-			log.Error(ctx, "api server error", err)
-			stop()
+			serveErr <- err
 		}
 	}()
 
-	<-ctx.Done()
+	select {
+	case err := <-serveErr:
+		log.Error(ctx, "api server error", err)
+		return fail
+	case <-ctx.Done():
+	}
+
 	log.Info(ctx, "shutting down api")
-	if err := ws.Shutdown(context.Background()); err != nil {
+	// Панель ждёт остановки несколько секунд: зависшее соединение не должно держать процесс дольше.
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	if err := ws.Shutdown(shutdownCtx); err != nil {
 		log.Error(ctx, "failed to shutdown api", err)
 		return fail
 	}

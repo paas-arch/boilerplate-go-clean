@@ -86,9 +86,9 @@ func TestSplit(t *testing.T) {
 	}{
 		{
 			name:    "сообщение и пары ключ значение",
-			args:    []interface{}{"load wave", "clients", 1, "project", "cupfeed"},
+			args:    []interface{}{"load wave", "clients", 1, "project", "shop"},
 			wantMsg: "load wave",
-			wantKV:  []interface{}{"clients", 1, "project", "cupfeed"},
+			wantKV:  []interface{}{"clients", 1, "project", "shop"},
 		},
 		{
 			name:    "ошибка после сообщения — поле error",

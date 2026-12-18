@@ -26,10 +26,10 @@ generate: ## Моки из deps.go
 	go generate ./internal/...
 fmt: ## Форматировать Go-код
 	@go fmt ./...
-# Имя репозитория — из origin: paas-check сверяет его с name в paas.toml, как сборка.
-check: ## Всё, что проверят CI и сборка: формат, codegen и моки, линтер, тесты, paas.toml
-	@test -z "$$(gofmt -l .)" || { echo "не отформатированы, запусти make fmt:"; gofmt -l .; exit 1; }
+# Имя репозитория — из origin: paas-check сверяет его с name в paas.toml, как сборка. Префикс boilerplate- есть только у самого шаблона.
+check: ## Всё, что проверят CI и сборка: codegen и моки, формат, линтер, тесты, paas.toml
 	$(MAKE) codegen generate
+	@test -z "$$(gofmt -l .)" || { echo "не отформатированы, запусти make fmt:"; gofmt -l .; exit 1; }
 	golangci-lint run
 	go test ./...
-	docker run --rm -v "$(CURDIR):/src" ghcr.io/paas-arch/paas-check:1 -repo "$$(basename -s .git "$$(git remote get-url origin)")"
+	docker run --rm -v "$(CURDIR):/src" ghcr.io/paas-arch/paas-check:1 -repo "$$(basename -s .git "$$(git remote get-url origin)" | sed 's/^boilerplate-//')"

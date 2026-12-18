@@ -76,6 +76,9 @@ func (l *Logger) Warning(ctx context.Context, args ...interface{}) {
 }
 
 func (l *Logger) WithError(ctx context.Context, err error) context.Context {
+	if err == nil {
+		return ctx
+	}
 	return l.WithField(ctx, "error", err.Error())
 }
 

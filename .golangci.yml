@@ -44,7 +44,6 @@ formatters:
       sections:
         - standard
         - default
-        - prefix(go.avito.ru)
         - localmodule
     gofumpt:
       # Те же два правила, что раньше включал extra-rules: он объявлен устаревшим.

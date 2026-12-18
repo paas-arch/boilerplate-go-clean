@@ -1,0 +1,13 @@
+# Сборке нужны только код, go.mod/go.sum и migrations/: остальное не уходит в контекст образа.
+.git
+.github
+.idea
+.vscode
+.agents
+.claude
+.env
+.env.*
+_examples
+specs
+docs
+*.md
