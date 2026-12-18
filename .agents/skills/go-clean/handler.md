@@ -1,6 +1,6 @@
 Правила — раздел «handler» правила `.claude/rules/go-clean.md`.
 
-1. **Контракт.** Добавь путь `/api/v1/<группа>.<действие>` (метод — только `GET`, `POST` или `DELETE`; у `POST` все параметры в JSON-теле, query и path не используются), `operationId` (camelCase, напр. `notesCreatePost`) и схемы в `api/schema.yaml`. Ответы ошибок — `JSendError`, успех без тела — `StatusResponse`. Описание полей — по-русски.
+1. **Контракт.** Добавь путь `/api/v1/<группа>.<действие>` (метод — только `GET`, `POST` или `DELETE`; у `POST` все параметры в JSON-теле, query и path не используются), `operationId` (camelCase, напр. `notesCreatePost`) и схемы в `api/schema.yaml`. Ответы ошибок — `JSendError`. Описание полей — по-русски.
 2. `make codegen` → появился `internal/generated/api/schema/<operation_snake>/`. Открой его `handle.go`: оттуда сигнатура `Handle`.
 3. **deps.go**:
 
@@ -58,7 +58,7 @@ func (h *Handler) Handle(ctx context.Context, req schema.JsonRequest, resp schem
 		return err
 	}
 
-	resp.OK(mapper.<Name>Entity(x))
+	resp.OK(mapper.Map<Name>(x))
 	return nil
 }
 

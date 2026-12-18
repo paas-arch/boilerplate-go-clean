@@ -124,7 +124,7 @@ func NewServer(opts ...Option) (*Server, error) {
 	internalErr := router.InternalErrHandler(func(err error, resp response.ResponseBuilder) {
 		resp.SetCode(500).
 			SetHeader("Content-Type", "application/json").
-			SetBodyJsonData(map[string]string{"status": "error", "message": "internal server error"})
+			SetBodyJsonData(map[string]string{"status": "error", "message": "Internal Server Error"})
 	})
 	badReq := router.BadRequestErrHandler(func(err error, resp response.ResponseBuilder) {
 		resp.SetCode(400).
@@ -219,7 +219,7 @@ func jsonRecoverer(log logger.Log) func(http.Handler) http.Handler {
 					}
 					w.Header().Set("Content-Type", "application/json")
 					w.WriteHeader(http.StatusInternalServerError)
-					_, _ = w.Write([]byte(`{"status":"error","message":"internal server error"}`))
+					_, _ = w.Write([]byte(`{"status":"error","message":"Internal Server Error"}`))
 				}
 			}()
 			next.ServeHTTP(w, r)

@@ -1,6 +1,6 @@
 Правила — раздел «client» правила `.claude/rules/go-clean.md`.
 
-1. **Конфиг.** Поля в `internal/config` с тегами `env`/`env-default`, переменные — в `.env.example`, проверки обязательных значений — в `Config.Validate`. Если есть stub — константы `<X>Provider<Stub|Real>` и запрет stub в production.
+1. **Конфиг.** Поля в `internal/config` с тегами `env`/`env-default`, переменные — в `.env.example` и в `[env_vars]` файла `paas.toml` (рецепт `env.md`), проверки обязательных значений — в `Config.Validate`. Если есть stub — константы `<X>Provider<Stub|Real>` и запрет stub в production.
 2. **client.go**:
 
 ```go

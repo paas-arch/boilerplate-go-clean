@@ -1,5 +1,5 @@
 # Команды базы: перенеси эти цели в Makefile сервиса и добавь их в строку .PHONY.
-# goose подключается к модулю один раз: go get -tool github.com/pressly/goose/v3/cmd/goose@v3.30.0
+# goose подключается к модулю один раз: go get -tool github.com/pressly/goose/v3/cmd/goose@v3.25.0
 db.up: ## Поднять локальную базу и дождаться готовности
 	docker compose up -d --wait db
 db.down: ## Остановить локальную базу; данные остаются в томе
@@ -9,3 +9,5 @@ migrate.up: ## Применить миграции из migrations/ к лока�
 migrate.create: ## Создать миграцию. Пример: make migrate.create name=create_orders
 	@test -n "$(name)" || (echo "нужен name=<snake>" && exit 1)
 	go tool goose -dir migrations -s create "$(name)" sql
+	@# Миграции только вперёд: раздел Down из заготовки goose убираем.
+	@f=$$(ls -t migrations/*.sql | head -1); sed -i.bak '/^-- +goose Down/,$$d' "$$f" && rm -f "$$f.bak"

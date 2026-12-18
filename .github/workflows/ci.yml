@@ -42,3 +42,7 @@ jobs:
 
       - name: Тесты
         run: go test ./...
+
+      # Та же проверка paas.toml, что при сборке версии: ошибка видна уже в PR. Префикс boilerplate- есть только у самого шаблона.
+      - name: Проверка paas.toml
+        run: docker run --rm -v "$PWD:/src" ghcr.io/paas-arch/paas-check:1 -repo "$(basename "$GITHUB_REPOSITORY" | sed 's/^boilerplate-//')"

@@ -33,6 +33,8 @@ RUN set -eu; \
     chmod +x /goose
 
 FROM gcr.io/distroless/static:nonroot AS service
+# Сервис на сервере работает в production: так его видит Sentry и проверки config.
+ENV APP_ENV=production
 COPY --from=build /out/app /app
 USER nonroot:nonroot
 ENTRYPOINT ["/app"]
