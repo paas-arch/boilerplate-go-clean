@@ -21,7 +21,7 @@ description: Рецепты для этого бэкенда на Go — руч�
 | Новая настройка, ключ или секрет | `env.md` |
 | Копии, размер, база, описание сервиса | `paas-toml.md` |
 | Промпт панели «Обнови сервис с шаблона …» | `template-update.md` |
-| Перед каждым пушем в `main` | `check.md` |
+| Перед каждым пушем | `check.md` |
 
 Типичная фича «новая сущность с ручками»: (`database.md`, если базы ещё нет) → `migration.md` → `repository.md` → `service.md` → `usecase.md` → `handler.md` → `check.md`.
 
