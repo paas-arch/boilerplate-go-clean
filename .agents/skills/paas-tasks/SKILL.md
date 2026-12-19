@@ -5,7 +5,7 @@ description: "Работа с задачами проекта на доске Gi
 
 # Задачи проекта в GitHub (MCP панели)
 
-Инструменты MCP-сервера панели (`paas-<проект>`): `list_tasks`, `get_task`, `create_task`, `take_task`, `review_task`, `update_task`, `comment_task`. Имя сервиса — из `list_services` (оно же `name` в `paas.toml`).
+Инструменты MCP-сервера панели (`paas-<проект>`): `list_tasks`, `get_task`, `create_task`, `take_task`, `review_task`, `update_task`, `comment_task`. Имя сервиса — из `list_services` (оно же `name` в `paas.toml`). Серверов панели подключено несколько — работай только с тем, что назван доской этого проекта в `CLAUDE.md`.
 
 Если инструментов MCP панели нет — работай без доски, как раньше, и один раз подскажи человеку, что MCP подключается в панели: «Настройки проекта» → «MCP для агента». Устанавливать `gh` CLI от человека не требуй.
 
