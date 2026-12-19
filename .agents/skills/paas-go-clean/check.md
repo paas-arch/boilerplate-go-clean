@@ -11,6 +11,6 @@
 2. Если упало — почини и запусти снова. Не обходи проверку: не удаляй тесты, не отключай правила линтера, не правь `internal/generated/` руками.
 3. После `make check` посмотри `git status`: файлы, которые он обновил (`internal/generated/`, `_mocks/`), входят в тот же коммит.
 4. Если менялся `migrations/` — ещё `make db.up migrate.up && make run`: сервис стартует.
-5. Перед PR — скил `simplify` (`.agents/skills/simplify/SKILL.md`), после него `make check` ещё раз.
+5. Перед PR — скил `paas-simplify` (`.agents/skills/paas-simplify/SKILL.md`), после него `make check` ещё раз.
 
 Нет Docker — шаг `paas.toml` не пройдёт локально. Тогда сверь файл с разделом «paas.toml» правила и скажи человеку, что файл проверит сборка.
