@@ -5,7 +5,7 @@ description: "Чистка изменённого кода перед PR: пер
 
 # Simplify
 
-Улучшает изменённый код, ошибки не ищет. Порядок перед PR: `make check` → **paas-simplify** → `make check` → push и PR.
+Улучшает изменённый код, ошибки не ищет. Порядок перед PR: `make check` → **paas-simplify** → `make check` → `paas-accept` → push и PR.
 
 ## 1. Собрать diff
 
