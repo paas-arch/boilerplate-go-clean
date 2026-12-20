@@ -22,7 +22,7 @@ description: Рецепты для этого бэкенда на Go — руч�
 | Копии, размер, база, описание сервиса | `paas-toml.md` |
 | Промпт панели «Обнови сервис с шаблона …» | `template-update.md` |
 | Перед каждым пушем | `check.md` |
-| Перед каждым PR, после `check.md` | скил `paas-simplify`, затем скил `paas-accept` |
+| Перед каждым PR, после `check.md` | скил `paas-simplify`, затем `paas-review`, затем `paas-accept` |
 
 Типичная фича «новая сущность с ручками»: (`database.md`, если базы ещё нет) → `migration.md` → `repository.md` → `service.md` → `usecase.md` → `handler.md` → `check.md`.
 
