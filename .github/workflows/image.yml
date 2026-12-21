@@ -1,0 +1,67 @@
+# Проверка договора образа (раздел «Договор с панелью» в CLAUDE.md): запускается, только когда PR меняет то, из чего собирается образ.
+name: image
+
+on:
+  pull_request:
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - .github/workflows/image.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: app
+          POSTGRES_DB: app
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U app" --health-interval 2s --health-retries 30
+    env:
+      DSN: postgres://app:app@127.0.0.1:5432/app?sslmode=disable
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v4
+
+      # Как при сборке версии: обе платформы, обе цели. Не собралось под одну из них — версия не соберётся.
+      - name: Сборка под amd64 и arm64
+        run: |
+          docker buildx build --platform linux/amd64,linux/arm64 --target service --build-arg CMD=api --build-arg VERSION=check .
+          docker buildx build --platform linux/amd64,linux/arm64 --target migrator .
+
+      - name: Образы для запуска
+        run: |
+          docker buildx build --load --target service --build-arg CMD=api --build-arg VERSION=check -t check/api .
+          docker buildx build --load --target migrator -t check/migrator .
+
+      # Сервер запускает процессы от пользователя 65532 и с тем же окружением миграций. Без файлов миграций goose отвечает ошибкой, а сервер его не зовёт.
+      - name: Миграции от пользователя 65532
+        run: |
+          if ! ls migrations/*.sql >/dev/null 2>&1; then
+            echo "Миграций нет: шаг пропущен"
+            exit 0
+          fi
+          docker run --rm --network host --user 65532:65532 -e GOOSE_DRIVER=postgres -e GOOSE_MIGRATION_DIR=/migrations -e GOOSE_DBSTRING="$DSN" check/migrator
+
+      - name: API от пользователя 65532 отвечает на /health
+        run: |
+          docker run -d --name api --network host --user 65532:65532 --env-file .env.example -e DATABASE_DSN="$DSN" check/api
+          for _ in $(seq 30); do
+            curl -fsS http://127.0.0.1:8080/health && exit 0
+            sleep 1
+          done
+          echo "API не ответил на /health за 30 секунд. Лог процесса:"
+          docker logs api
+          exit 1
