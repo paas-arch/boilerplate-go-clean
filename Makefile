@@ -21,7 +21,7 @@ test: ## Все тесты
 lint: ## Линтер
 	golangci-lint run
 codegen: ## Кодогенерация из api/schema.yaml
-	@go run ./internal/util/webserver/codegen -spec api/schema.yaml -out internal/generated/api/schema -module app.internal
+	@go tool codegen -spec api/schema.yaml -out internal/generated/api/schema -module app.internal
 generate: ## Моки из deps.go
 	go generate ./internal/...
 fmt: ## Форматировать Go-код

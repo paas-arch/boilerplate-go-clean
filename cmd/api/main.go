@@ -9,13 +9,14 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/paas-arch/go-webserver"
+
 	greetingsCreatePostHandler "app.internal/internal/api/handler/greetings_create_post"
 	"app.internal/internal/config"
 	greetingsCreatePostSchema "app.internal/internal/generated/api/schema/greetings_create_post"
 	greeterService "app.internal/internal/service/greeter"
 	createGreetingUsecase "app.internal/internal/usecase/create_greeting"
 	"app.internal/internal/util/logger"
-	"app.internal/internal/util/webserver"
 )
 
 // Подставляется при сборке: -ldflags "-X main.version=<тег образа>".

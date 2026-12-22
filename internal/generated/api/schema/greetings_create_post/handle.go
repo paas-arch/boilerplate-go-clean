@@ -5,10 +5,10 @@ import (
 	context "context"
 	http "net/http"
 
-	hctx "app.internal/internal/util/webserver/hctx"
-	request "app.internal/internal/util/webserver/request"
-	response "app.internal/internal/util/webserver/response"
-	router "app.internal/internal/util/webserver/router"
+	hctx "github.com/paas-arch/go-webserver/hctx"
+	request "github.com/paas-arch/go-webserver/request"
+	response "github.com/paas-arch/go-webserver/response"
+	router "github.com/paas-arch/go-webserver/router"
 )
 
 type Handler interface {

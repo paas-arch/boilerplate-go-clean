@@ -22,8 +22,9 @@ paths:
 - Handler зовёт service напрямую только для простого чтения без ветвлений. Валидация ввода, несколько сервисов или бизнес-ошибка — значит нужен usecase.
 - Типы: `entity` — доменные модели (`Greeting`); `model` — структуры внешних систем, которые возвращают клиенты, и входные DTO usecase (`<Usecase>Params`); DTO — только сгенерированные, наружу через `internal/api/mapper`.
 - Ошибки по слоям: client возвращает типизированный `APIError`; service оборачивает `fmt.Errorf("failed to <действие>: %w", err)` и объявляет sentinel `ErrXxx`; usecase переводит в `errx.Validation/NotFound/Forbidden/Internal` с `errx.WithPublicMessage("<по-русски>")`; handler переводит `errx` в HTTP-код.
-- Имена функций и методов начинаются с глагола: `ListLatest`, `Add`, `parseTag`. Исключения: `New`, `Run`, `Handle`, опции и контекст `With*`, методы стандартных интерфейсов, сгенерированный код и `internal/util/webserver` (его API зашит в codegen).
+- Имена функций и методов начинаются с глагола: `ListLatest`, `Add`, `parseTag`. Исключения: `New`, `Run`, `Handle`, опции и контекст `With*`, методы стандартных интерфейсов, сгенерированный код.
 - `internal/generated/` правит только `make codegen`.
+- HTTP-сервер и генератор кода — библиотека `github.com/paas-arch/go-webserver`, её версия записана в `go.mod`. Код библиотеки в сервис не копируем и не правим. Прочитать исходник: `go list -m -f '{{.Dir}}' github.com/paas-arch/go-webserver`. Срок ответа, предел тела запроса и текст ошибки 500 задаются в `cmd/api/main.go` опциями `webserver.WithWriteTimeout`, `webserver.WithMaxBodyBytes`, `webserver.WithInternalErrorMessage`. Сменить версию: `go get github.com/paas-arch/go-webserver@<версия> && make codegen`.
 - Юнит-тесты — только табличные: слайс кейсов + цикл с `t.Run(tt.name, ...)`, по одной таблице на метод. `testify` + `gomock`, моки из `deps.go` (`make generate`) в `_mocks/`. Имена кейсов — по-русски.
 - Модуль Go — из первой строки `go.mod`, в рецептах скила он обозначен `<module>`.
 
@@ -32,7 +33,7 @@ paths:
 - Пакет `internal/api/handler/<operation_snake>`: `deps.go`, `handler.go`, `handler_test.go`, `_mocks/`. Имя пакета = имя сгенерированного пакета в `internal/generated/api/schema/`, импорт сгенерированного — с алиасом `schema`.
 - HTTP-методы — только `GET` (чтение), `POST` (создание и изменение), `DELETE` (удаление). Параметры `POST` — только в JSON-теле (`requestBody`); query — для `GET` и `DELETE`.
 - Путь `/api/v1/<группа>.<действие>`: веб-приложение проекта пересылает бэкенду только пути под `/api/`. Несовместимое изменение контракта — новая версия `/api/v2/...`.
-- `/health` встроен в `internal/util/webserver` и всегда отвечает 200: по нему панель понимает, что сервис запущен. Свою ручку на этот путь не заводим.
+- `/health` встроен в библиотеку сервера и всегда отвечает 200: по нему панель понимает, что сервис запущен. Свою ручку на этот путь не заводим.
 - Сигнатура `Handle` — из сгенерированного `handle.go`: `schema.JsonRequest` для тела, `schema.Parameters` для path/query.
 - Порядок в `Handle`: разбор запроса (`req.DTO()` / `params.Path()` / `params.Query()`; ошибка → 400 "Invalid request") → вызов usecase → маппинг ошибок → ответ.
 - Ошибки: `errx.ErrValidation` → 400, `ErrNotFound` → 404, `ErrForbidden` → 403, текст — `errx.PublicMessage(err)`. Остальное: `h.log.Error(ctx, fmt.Errorf("<op> failed: %w", err))`, 500 "Internal Server Error" и `return err`. Обработанная клиентская ошибка возвращает `nil`.

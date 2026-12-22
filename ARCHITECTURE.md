@@ -25,8 +25,7 @@
 │   ├── service/<mechanism>/        # Доменные механизмы
 │   ├── usecase/<verb_noun>/        # Сценарии
 │   └── util/
-│       ├── logger/                 # Журнал в stdout (JSON), необязательный Sentry; вызов: log.Info(ctx, "сообщение", "ключ", значение, …), error — полем error
-│       └── webserver/              # HTTP-сервер, /health, codegen OpenAPI → Go
+│       └── logger/                 # Журнал в stdout (JSON), необязательный Sentry; вызов: log.Info(ctx, "сообщение", "ключ", значение, …), error — полем error
 ├── migrations/                     # Миграции goose (пока пусто, папка нужна сборке); образ migrator применяет их перед выкаткой
 ├── Dockerfile                      # Образы сервиса и migrator — не менять
 └── .github/workflows/              # release.yml — сборка образов (не менять), ci.yml — проверки
@@ -36,7 +35,7 @@
 
 ```
 HTTP Request
-  → webserver (chi: request id, адрес клиента, recover)
+  → webserver (библиотека go-webserver; chi: request id, адрес клиента, recover, /health)
   → generated/<op>/handle.go        разбор тела/параметров + проверка по схеме
   → api/handler/<op>                разбор DTO, перевод ошибок errx → HTTP
   → usecase/<name>                  валидация ввода, оркестрация, ошибки → errx

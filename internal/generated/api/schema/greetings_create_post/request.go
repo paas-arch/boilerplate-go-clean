@@ -5,8 +5,8 @@ import (
 	unsafe "unsafe"
 
 	components "app.internal/internal/generated/api/schema/components"
-	request "app.internal/internal/util/webserver/request"
-	validation "app.internal/internal/util/webserver/validation"
+	request "github.com/paas-arch/go-webserver/request"
+	validation "github.com/paas-arch/go-webserver/validation"
 )
 
 type Parameters interface {

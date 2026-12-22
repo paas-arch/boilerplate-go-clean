@@ -5,7 +5,7 @@ import (
 	unsafe "unsafe"
 
 	components "app.internal/internal/generated/api/schema/components"
-	response "app.internal/internal/util/webserver/response"
+	response "github.com/paas-arch/go-webserver/response"
 )
 
 type Response interface {

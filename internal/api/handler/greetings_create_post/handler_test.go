@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/alekseyshavrak/errx"
+	"github.com/paas-arch/go-webserver/response"
 	"github.com/stretchr/testify/assert"
 	"go.uber.org/mock/gomock"
 
@@ -15,7 +16,6 @@ import (
 	"app.internal/internal/entity"
 	"app.internal/internal/generated/api/schema/components"
 	schema "app.internal/internal/generated/api/schema/greetings_create_post"
-	"app.internal/internal/util/webserver/response"
 )
 
 type stubRequest struct {
