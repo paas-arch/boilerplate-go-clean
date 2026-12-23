@@ -6,8 +6,8 @@ import (
 	fmt "fmt"
 	unsafe "unsafe"
 
-	tools "app.internal/internal/util/webserver/tools"
-	validation "app.internal/internal/util/webserver/validation"
+	tools "github.com/paas-arch/go-webserver/tools"
+	validation "github.com/paas-arch/go-webserver/validation"
 )
 
 // ComponentsPackage is used by generated operation packages to import this package.

@@ -4,6 +4,22 @@
 
 Формат версии: заголовок «## vX.Y.Z — ГГГГ-ММ-ДД», строка «Обязательное: да» (без обновления выкатка сломается) или «нет», пункты для людей, подраздел «### Для агента» с шагами переноса. Проверки и смену метки `.paas/template` панель добавляет в промпт сама.
 
+## v0.39.0 — 2026-12-22
+
+Обязательное: нет
+
+- Веб-сервер и генератор кода теперь подключаются библиотекой, а не лежат копией в сервисе. Исправления в них приходят сменой одной версии, без переноса кода руками.
+- Срок ответа, предел размера запроса и текст ошибки 500 задаются настройкой при запуске сервера.
+
+### Для агента
+
+1. Посмотри, правил ли сервис папку `internal/util/webserver`: скачай шаблон версии, с которой обновляешься, и сравни папки (`diff -r`). Отличия в сроке ответа (`WriteTimeout`), пределе тела (`maxBodyBytes`) и тексте ответа 500 запомни для шага 5. Есть другие отличия — остановись, покажи их человеку и дальше не иди без его ответа.
+2. Выполни `go get github.com/paas-arch/go-webserver@v0.1.0` и `go get -tool github.com/paas-arch/go-webserver/codegen`.
+3. В `Makefile` в цели `codegen` замени `go run ./internal/util/webserver/codegen` на `go tool codegen`. Остальные флаги оставь, `-module` — путь модуля сервиса из `go.mod`.
+4. Удали папку `internal/util/webserver`. Во всех файлах `.go`, кроме `internal/generated/`, замени в импортах `<модуль сервиса>/internal/util/webserver` на `github.com/paas-arch/go-webserver`. Выполни `make codegen`, потом `golangci-lint fmt ./...`: импорт библиотеки переедет в группу внешних пакетов.
+5. Отличия из шага 1 перенеси опциями в вызов `webserver.NewServer` в `cmd/api/main.go`: `webserver.WithWriteTimeout(...)`, `webserver.WithMaxBodyBytes(...)`, `webserver.WithInternalErrorMessage("...")`. Без опций сервер ведёт себя как в шаблоне: 30 секунд, 1 МиБ, `Internal Server Error`.
+6. Замени файлами из шаблона `.claude/rules/go-clean.md`, `.agents/skills/paas-security/SKILL.md`, `.agents/skills/paas-simplify/SKILL.md` и `ARCHITECTURE.md`. В `CLAUDE.md` перенеси из шаблона строки про `/health` и про `make codegen`.
+
 ## v0.38.0 — 2026-12-20
 
 Обязательное: нет
